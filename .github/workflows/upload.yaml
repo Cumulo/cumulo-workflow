@@ -11,14 +11,14 @@ jobs:
   upload-assets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7.0.1
       - uses: docker://timbru31/java-node:latest
 
       - name: Get yarn cache
         id: yarn-cache
         run: echo "::set-output name=dir::$(yarn cache dir)"
 
-      - uses: actions/cache@v1
+      - uses: actions/cache@v6.1.0
         name: Cache node modules of yarn
         with:
           path: ${{ steps.yarn-cache.outputs.dir }}
@@ -27,7 +27,7 @@ jobs:
             ${{ runner.os }}-yarn-
 
       - name: Cache Clojars
-        uses: actions/cache@v1
+        uses: actions/cache@v6.1.0
         env:
           cache-name: cache-clojars
         with:
